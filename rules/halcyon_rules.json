@@ -1,0 +1,18 @@
+{
+  "version": "fdmc+v3.0",
+  "require_test": true,
+  "minimum_test_coverage": 0.85,
+  "require_docstring_on_completion": true,
+  "require_logging": true,
+  "lock_files": [
+    "vault_config.py",
+    "auth/secrets.py",
+    ".env"
+  ],
+  "forbidden_patterns": [
+    "eval(",
+    "exec("
+  ],
+  "dry_run_default": true,
+  "audit_log": "system_log.md"
+}

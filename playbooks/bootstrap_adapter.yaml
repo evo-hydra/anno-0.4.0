@@ -1,0 +1,16 @@
+name: bootstrap_adapter
+description: >
+  Ensure Halcyon Adapter Pack is present and capable of attaching to the core service.
+steps:
+  - description: Verify .halcyon_config.yaml exists
+    action: check_file
+    params:
+      path: .halcyon_config.yaml
+  - description: Launch adapter in dry-run mode
+    action: run_command
+    params:
+      command: ["python", ".halcyon/adapter.py", "--project-root", "."]
+  - description: Confirm attach handshake success in logs
+    action: check_log
+    params:
+      log_file: .halcyon/logs/adapter.log

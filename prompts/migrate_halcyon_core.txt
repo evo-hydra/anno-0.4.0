@@ -1,0 +1,87 @@
++ Working title: “Halcyon Platform Decoupling Plan”
+
+# Objective
+Convert Halcyon from an embedded project scaffold into a versioned, upgradeable platform that can be dropped into any repository without modifying its core code in-place. Separate the Halcyon core, tooling capsules (e.g., Anno), and per-project configuration so we can release updates centrally and roll them out via a CLI command.
+
+# Desired End State
+1. **Versioned Core Package**
+   - Halcyon core (CLI, service, dashboards, telemetry, FDMC tooling) published as a Python package (wheel/sdist).
+   - Projects install via `pip install halcyon==<version>`; the repository *never* modifies `halcyon_core/` or `halcyon_cli.py`.
+   - Core provides an upgrade command (`halcyon upgrade`) that pulls the latest published release and runs migrations if needed.
+
+2. **Tool Capsules as Plug-ins**
+   - Anno (and future tools) packaged separately, with a manifest-driven installer.
+   - Projects keep only a lightweight lock file (e.g., `halcyon.tools.lock`) that records tool names + versions; binaries live in a shared cache (e.g., `~/.halcyon/tools`).
+   - `halcyon tools install <name>` downloads/updates capsules from a central registry.
+
+3. **Project Footprint**
+   - Each project tracks:
+     - `.halcyon_config.yaml` (project-specific settings)
+     - `halcyon.lock` (core version + tool versions + checksums)
+     - Optional playbooks/wiki/sprint cards.
+   - All other Halcyon code/data sit outside the repo (virtualenv packages, global cache).
+
+4. **Upgrade Workflow**
+   - `halcyon versions` lists available releases from a manifest hosted at a configurable URL.
+   - `halcyon upgrade --to <version>` installs the new wheel, updates `halcyon.lock`, and prompts for migrations.
+   - `halcyon tools upgrade <name>` updates a single tool capsule, respecting the lock file.
+
+5. **Safety & Validation**
+   - CLI refuses to run if `halcyon.lock` is missing or version mismatch detected.
+   - Provide `halcyon doctor` to audit installation, dependencies, and lock file integrity.
+   - Ensure FDMC logs capture upgrade events for traceability.
+
+# Tasks (Detailed)
+1. **Repo Restructure**
+   - Extract Halcyon core into its own package directory (e.g., `src/halcyon_core`).
+   - Move CLI entry point to `src/halcyon_cli`.
+   - Provide `pyproject.toml` or `setup.cfg` for packaging.
+
+2. **Lock File Schema**
+   - Define `halcyon.lock` (YAML or JSON) with fields:
+     - `core_version`
+     - `tools` (map of name → version + checksum)
+     - `last_upgrade_at`
+   - Update CLI to read/write this file and fail fast on mismatches.
+
+3. **Registry Integration**
+   - Create a simple version manifest format (JSON) accessible via HTTP (configurable `HALCYON_REGISTRY_URL`).
+   - Implement helper to fetch manifest, compare versions, and download wheels/tool bundles.
+
+4. **Tool Capsule Installer**
+   - Standardize tool archive format (e.g., tarball with manifest).
+   - Provide CLI commands:
+     - `halcyon tools install <name>`
+     - `halcyon tools upgrade <name>`
+     - `halcyon tools remove <name>`
+   - Install location defaults to `~/.halcyon/tools/<name>/<version>` with symlink to active version.
+
+5. **Upgrade Command**
+   - Add `halcyon upgrade [--to VERSION] [--check]`.
+   - Steps: fetch manifest → download package → install into current environment → update lock → run migrations (hook).
+   - Emit FDMC log entries (`tool_upgrade`, `core_upgrade`) with metadata.
+
+6. **Docs & Templates**
+   - Update README and new `HALCYON_LAUNCHPAD_CHEAT_SHEET.md` to reflect “pip install” workflow.
+   - Provide sample `.halcyon_config.yaml` and `halcyon.lock`.
+   - Document how to host the registry (GitHub Pages, S3, etc.).
+
+7. **Backward Compatibility Layer**
+   - Provide a transition script or CLI command (`halcyon migrate-project`) that:
+     - Reads existing embedded layout.
+     - Copies project-specific bits to new structure.
+     - Generates initial `halcyon.lock`.
+
+# Acceptance Criteria
+- Projects no longer vendor Halcyon code; they only pin versions.
+- `halcyon upgrade` + `halcyon tools install` work end-to-end using a mock registry.
+- Lock file prevents tampering and mismatched versions.
+- Documentation reflects the new installation/upgrade workflow.
+- Existing tests pass; add new tests covering lock validation and upgrade paths.
+
+# Stretch Goals (Optional)
+- Add signature verification for downloaded tool archives.
+- Integrate with Poetry/pip-tools for dependency locking.
+- Provide a Docker image or Homebrew tap for Halcyon CLI distribution.
+
+Please implement the above plan. When done, summarize changes and highlight any follow-up TODOs.

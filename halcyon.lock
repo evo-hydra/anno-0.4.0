@@ -1,0 +1,9 @@
+core_version: 0.1.0
+tools:
+  anno:
+    version: '1.0.0'
+    checksum: null
+    installed_at: '2025-10-14T10:00:00+00:00'
+    source: local
+last_upgrade_at: '2025-10-14T10:00:00+00:00'
+registry_url: null

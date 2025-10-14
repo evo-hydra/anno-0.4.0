@@ -1,0 +1,29 @@
+tool_id: anno
+name: Anno Research Capsule
+version: "0.2.0"
+description: >
+  Token-efficient headless research browser delivering NDJSON streams for Halcyon dev graph ingestion.
+entrypoint:
+  workdir: tools/anno
+  build: ["npm", "run", "build"]
+  start: ["npm", "run", "start"]
+  health:
+    type: http
+    url: "http://127.0.0.1:{port}/health"
+    expected_status: [200, 203]
+defaults:
+  port: 5213
+  env:
+    PORT: "{port}"
+    RENDERING_ENABLED: "false"
+    METRICS_RESET_ENABLED: "true"
+    POLICY_DIR: "{project_root}/tools/anno/src/policies"
+requirements:
+  node: ">=18"
+  optional_services:
+    redis: true
+capabilities:
+  - research_ingest
+  - semantic_fetch
+telemetry:
+  namespace: anno

@@ -1,0 +1,53 @@
+{
+  "registry_version": "1.0",
+  "core_releases": [
+    {
+      "version": "0.2.0",
+      "release_date": "2025-10-15",
+      "download_url": "https://example.com/halcyon-0.2.0-py3-none-any.whl",
+      "checksum": "abc123def456...",
+      "changelog": "Added upgrade system, lock file support, and tool capsule installer",
+      "breaking_changes": false,
+      "min_python_version": "3.10"
+    },
+    {
+      "version": "0.1.0",
+      "release_date": "2025-10-01",
+      "download_url": "https://example.com/halcyon-0.1.0-py3-none-any.whl",
+      "checksum": "def456ghi789...",
+      "changelog": "Initial release with core service, telemetry, and capsule management",
+      "breaking_changes": false,
+      "min_python_version": "3.10"
+    }
+  ],
+  "tool_releases": {
+    "anno": [
+      {
+        "version": "1.1.0",
+        "release_date": "2025-10-14",
+        "download_url": "https://example.com/anno-1.1.0.tar.gz",
+        "checksum": "ghi789jkl012...",
+        "changelog": "Performance improvements and policy engine enhancements",
+        "breaking_changes": false
+      },
+      {
+        "version": "1.0.0",
+        "release_date": "2025-09-01",
+        "download_url": "https://example.com/anno-1.0.0.tar.gz",
+        "checksum": "jkl012mno345...",
+        "changelog": "Initial stable release with web scraping and content extraction",
+        "breaking_changes": false
+      }
+    ],
+    "fdmc-logger": [
+      {
+        "version": "1.0.0",
+        "release_date": "2025-10-10",
+        "download_url": "https://example.com/fdmc-logger-1.0.0.tar.gz",
+        "checksum": "mno345pqr678...",
+        "changelog": "Structured logging tool for FDMC+ methodology",
+        "breaking_changes": false
+      }
+    ]
+  }
+}
