@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "halcyon"
-version = "0.1.0"
+version = "0.3.0"
 description = "Halcyon: Versioned, upgradeable MCP platform with tool capsule management."
 authors = [{ name = "Halcyon Agents", email = "agents@halcyon.local" }]
 readme = "README.md"
@@ -12,7 +12,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 keywords = ["mcp", "agent", "platform", "tools", "capsules"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -34,6 +34,7 @@ dev = [
 
 [project.scripts]
 halcyon = "halcyon_cli:app"
+halcyon-autopilot = "halcyon_autopilot:app"
 
 [tool.typer]
 pretty_errors_show_locals = false
@@ -48,4 +49,6 @@ packages = [
     "shared",
     "data",
     "dashboards",
+    "autopilot",
 ]
+py-modules = ["halcyon_onboard", "halcyon_cli", "halcyon_autopilot"]
